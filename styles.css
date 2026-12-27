@@ -31,23 +31,33 @@ body {
   line-height: 1.7;
 }
 
-/* Keep the light behind the page so links, text and images stay crisp. */
-.paper-glow {
+/* Keep a static grid when a fine pointer or motion is unavailable. */
+.dot-background {
   position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(113, 126, 117, 0.18) 0.8px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+.dot-background canvas { position: relative; display: none; width: 100%; height: 100%; }
+.dot-background.is-interactive { background-image: none; }
+.dot-background.is-interactive canvas { display: block; }
+
+.paper-glow {
+  position: absolute;
   top: 0;
   left: 0;
-  z-index: -1;
   width: 340px;
   aspect-ratio: 1;
-  pointer-events: none;
   opacity: 0;
-  transition: opacity 420ms ease-out;
   background:
     radial-gradient(closest-side at 39% 45%, #c3db9580, transparent 98%),
     radial-gradient(closest-side at 63% 60%, #aadbd05c, transparent),
     radial-gradient(closest-side, #f9e9a849, transparent);
 }
-.paper-glow.is-visible { opacity: 0.62; transition-duration: 220ms; }
+.paper-glow.is-visible { opacity: 0.62; }
 
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
   .glow-edge { position: relative; }
